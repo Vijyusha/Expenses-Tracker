@@ -2,7 +2,6 @@
 
 Full-stack expense tracker built with the exact stack: **EJS + HTML + CSS (frontend), Express.js (backend), MongoDB (database)**.
 
-
 ## Features
 
 - Register with name/email/password (bcrypt-hashed, never stored raw)
