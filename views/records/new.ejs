@@ -1,0 +1,74 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+    <div class="card">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4 display-font">Add record</h1>
+
+        <form action="/records" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              name="name"
+              placeholder="e.g. Mess bill"
+              required
+            />
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label for="type" class="form-label">Type</label>
+              <select class="form-select" id="type" name="type" required>
+                <option value="expense" selected>Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label for="amount" class="form-label">Amount (₹)</label>
+              <input
+                type="number"
+                class="form-control"
+                id="amount"
+                name="amount"
+                min="0"
+                step="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label for="date" class="form-label">Date</label>
+              <input
+                type="date"
+                class="form-control"
+                id="date"
+                name="date"
+                value="<%= new Date().toISOString().slice(0, 10) %>"
+                required
+              />
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label for="category" class="form-label">Category</label>
+              <select class="form-select" id="category" name="category" required>
+                <% categories.forEach(c => { %>
+                  <option value="<%= c._id %>"><%= c.icon %> <%= c.name %></option>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-2">
+            <button type="submit" class="btn btn-ink">Save record</button>
+            <a href="/records" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card auth-card">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-1 display-font">Welcome back</h1>
+        <p class="text-muted small mb-4">Log in to see where the money went.</p>
+
+        <form action="/users/login" method="POST">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-ink w-100">Log in</button>
+        </form>
+
+        <p class="text-muted small mt-4 mb-0">
+          New here? <a href="/users/register">Create an account</a>
+        </p>
+        <p class="text-muted small mt-2 mb-0">
+          Demo (after seeding): <code>user1@example.com</code> / <code>12345678</code>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

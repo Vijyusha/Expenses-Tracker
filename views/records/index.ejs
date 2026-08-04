@@ -1,0 +1,125 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0 display-font">Records</h1>
+  <a href="/records/new" class="btn btn-ink">＋ Add record</a>
+</div>
+
+<!-- ══════════ Ledger strip: income | expense | balance ══════════ -->
+<div class="ledger-strip mb-4">
+  <div class="ledger-cell">
+    <span class="ledger-label">Income</span>
+    <span class="ledger-amount text-income">₹<%= totalIncome.toLocaleString('en-IN') %></span>
+  </div>
+  <div class="ledger-cell">
+    <span class="ledger-label">Expense</span>
+    <span class="ledger-amount text-expense">₹<%= totalExpense.toLocaleString('en-IN') %></span>
+  </div>
+  <div class="ledger-cell">
+    <span class="ledger-label">Balance</span>
+    <span class="ledger-amount <%= balance >= 0 ? 'text-income' : 'text-expense' %>">
+      ₹<%= balance.toLocaleString('en-IN') %>
+    </span>
+  </div>
+</div>
+
+<!-- ══════════ Filters (GET form → query params → controller) ══════════ -->
+<form action="/records" method="GET" class="row g-2 align-items-end mb-4 filter-bar">
+  <div class="col-sm-3">
+    <label for="type" class="form-label small">Type</label>
+    <select class="form-select" id="type" name="type">
+      <option value="" <%= selected.type === '' ? 'selected' : '' %>>All</option>
+      <option value="expense" <%= selected.type === 'expense' ? 'selected' : '' %>>Expense</option>
+      <option value="income" <%= selected.type === 'income' ? 'selected' : '' %>>Income</option>
+    </select>
+  </div>
+
+  <div class="col-sm-4">
+    <label for="category" class="form-label small">Category</label>
+    <select class="form-select" id="category" name="category">
+      <option value="">All categories</option>
+      <% categories.forEach(c => { %>
+        <option
+          value="<%= c._id %>"
+          <%= String(c._id) === selected.category ? 'selected' : '' %>
+        >
+          <%= c.icon %> <%= c.name %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="col-sm-3">
+    <label for="month" class="form-label small">Month</label>
+    <input
+      type="month"
+      class="form-control"
+      id="month"
+      name="month"
+      value="<%= selected.month %>"
+    />
+  </div>
+
+  <div class="col-sm-2 d-flex gap-2">
+    <button type="submit" class="btn btn-ink flex-fill">Filter</button>
+    <a href="/records" class="btn btn-outline-secondary">Clear</a>
+  </div>
+</form>
+
+<!-- ══════════ Records table ══════════ -->
+<% if (records.length === 0) { %>
+  <div class="card empty-card text-center p-5">
+    <p class="mb-1 fs-5">No records match.</p>
+    <p class="text-muted mb-3">Add your first record or clear the filters.</p>
+    <div>
+      <a href="/records/new" class="btn btn-ink">＋ Add record</a>
+    </div>
+  </div>
+<% } else { %>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 records-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th class="text-end">Amount</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% records.forEach(r => { %>
+            <tr>
+              <td>
+                <span class="cat-badge">
+                  <%= r.category ? r.category.icon : '📦' %>
+                  <%= r.category ? r.category.name : 'Uncategorised' %>
+                </span>
+              </td>
+              <td><%= r.name %></td>
+              <td class="text-muted">
+                <%= r.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+              </td>
+              <td class="text-end ledger-amount <%= r.type === 'expense' ? 'text-expense' : 'text-income' %>">
+                <%= r.type === 'expense' ? '−' : '+' %>₹<%= r.amount.toLocaleString('en-IN') %>
+              </td>
+              <td class="text-end">
+                <a href="/records/<%= r._id %>/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form
+                  action="/records/<%= r._id %>?_method=DELETE"
+                  method="POST"
+                  class="d-inline"
+                  onsubmit="return confirm('Delete this record?')"
+                >
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-muted small mt-2"><%= records.length %> record(s) shown</p>
+<% } %>

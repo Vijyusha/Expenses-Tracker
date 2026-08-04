@@ -1,0 +1,180 @@
+/* ============================================================
+   Expenses Tracker — custom styles on top of Bootstrap
+   Palette:
+     --ink     #1B2A41  (navy — nav, headings, primary buttons)
+     --paper   #FAF8F4  (warm off-white page background)
+     --emerald #0E9F6E  (income)
+     --rose    #D64550  (expense)
+     --amber   #F5A524  (budget accent)
+   ============================================================ */
+
+:root {
+  --ink: #1b2a41;
+  --paper: #faf8f4;
+  --emerald: #0e9f6e;
+  --rose: #d64550;
+  --amber: #f5a524;
+  --line: #e5e0d8;
+}
+
+body {
+  background: var(--paper);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #24303f;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main.container {
+  flex: 1;
+}
+
+/* Headings + numbers get the ledger-style face */
+.display-font,
+.ledger-amount {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.ledger-amount {
+  font-variant-numeric: tabular-nums; /* digits align like a passbook */
+  font-weight: 600;
+}
+
+/* ── Navbar ─────────────────────────────────────── */
+.app-navbar {
+  background: var(--ink);
+}
+
+.app-navbar .brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ── Signature element: the ledger strip ────────── */
+.ledger-strip {
+  display: flex;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.ledger-cell {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ledger-cell + .ledger-cell {
+  border-left: 1px dashed var(--line); /* passbook rule between columns */
+}
+
+.ledger-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a8577;
+}
+
+.ledger-strip .ledger-amount {
+  font-size: 1.35rem;
+}
+
+@media (max-width: 575px) {
+  .ledger-strip {
+    flex-direction: column;
+  }
+  .ledger-cell + .ledger-cell {
+    border-left: none;
+    border-top: 1px dashed var(--line);
+  }
+}
+
+/* ── Colors for money ───────────────────────────── */
+.text-income {
+  color: var(--emerald) !important;
+}
+
+.text-expense {
+  color: var(--rose) !important;
+}
+
+/* ── Cards & tables ─────────────────────────────── */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(27, 42, 65, 0.04);
+}
+
+.records-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a8577;
+  border-bottom-color: var(--line);
+}
+
+.cat-badge {
+  display: inline-block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* ── Buttons ────────────────────────────────────── */
+.btn-ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.btn-ink:hover,
+.btn-ink:focus {
+  background: #24384f;
+  border-color: #24384f;
+  color: #fff;
+}
+
+/* Visible keyboard focus */
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 0.2rem rgba(27, 42, 65, 0.15);
+}
+
+/* ── Charts ─────────────────────────────────────── */
+.chart-box {
+  position: relative;
+  height: 280px;
+}
+
+.chart-box.small-chart {
+  height: 180px;
+  max-width: 220px;
+}
+
+/* ── Misc ───────────────────────────────────────── */
+.filter-bar .form-label {
+  margin-bottom: 0.2rem;
+  color: #8a8577;
+}
+
+.empty-card {
+  border-style: dashed;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
