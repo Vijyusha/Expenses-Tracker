@@ -2,7 +2,6 @@
 
 Full-stack expense tracker built with the exact stack: **EJS + HTML + CSS (frontend), Express.js (backend), MongoDB (database)**.
 
-Feature set matches [ivyhungtw/expense-tracker](https://github.com/ivyhungtw/expense-tracker), rebuilt from scratch with modern syntax (Mongoose 8 async/await, EJS instead of Handlebars, no deprecated packages).
 
 ## Features
 
